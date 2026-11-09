@@ -4,6 +4,7 @@ import java.nio.file.Path;
 
 public class BookSearchRemove {
 
+    // Searches for a book by its title in books.json.
     public static boolean searchBook(String title) throws IOException {
         if (title == null || title.trim().isEmpty()) {
             System.out.println("Please enter a book title.");
@@ -11,7 +12,7 @@ public class BookSearchRemove {
         }
         String content = Files.readString(Path.of("books.json"));
 
-        String bookTitle = "\"title\": \"" + title + "\"";
+        String bookTitle = "\"title\": \"" + title.trim() + "\"";
 
         if (content.contains(bookTitle)) {
             System.out.println("Book found: " + title);
@@ -21,13 +22,15 @@ public class BookSearchRemove {
             return false;
         }
     }
+
+    // Removes a book from books.json using its title.
     public static boolean removeBook(String title) throws IOException {
         if (title == null || title.trim().isEmpty()) {
             System.out.println("Please enter a book title.");
             return false;
         }
         String content = Files.readString(Path.of("books.json"));
-        String bookTitle = "\"title\": \"" + title + "\"";
+        String bookTitle = "\"title\": \"" + title.trim() + "\"";
 
         if (!content.contains(bookTitle)) {
             System.out.println("Book not found.");
