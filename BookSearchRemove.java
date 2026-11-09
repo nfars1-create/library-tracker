@@ -18,4 +18,31 @@ public class BookSearchRemove {
             return false;
         }
     }
+    public static boolean removeBook(String title) throws IOException {
+
+        String content = Files.readString(Path.of("books.json"));
+
+        String bookTitle = "\"title\": \"" + title + "\"";
+
+        if (!content.contains(bookTitle)) {
+            System.out.println("Book not found.");
+            return false;
+        }
+
+        String updatedContent = content.replaceAll(
+                "(?s)\\{(?:(?!\\{).)*?\"title\"\\s*:\\s*\"" +
+                        java.util.regex.Pattern.quote(title) +
+                        "\"(?:(?!\\{).)*?\\}\\s*,?",
+                ""
+        );
+
+        updatedContent = updatedContent.replaceAll("\\[\\s*,", "[");
+        updatedContent = updatedContent.replaceAll(",\\s*\\]", "]");
+        updatedContent = updatedContent.replaceAll("\\[\\s*\\]", "[]");
+
+        Files.writeString(Path.of("books.json"), updatedContent);
+
+        System.out.println("Book removed successfully.");
+        return true;
+    }
 }
