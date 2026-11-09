@@ -5,7 +5,10 @@ import java.nio.file.Path;
 public class BookSearchRemove {
 
     public static boolean searchBook(String title) throws IOException {
-
+        if (title == null || title.trim().isEmpty()) {
+            System.out.println("Please enter a book title.");
+            return false;
+        }
         String content = Files.readString(Path.of("books.json"));
 
         String bookTitle = "\"title\": \"" + title + "\"";
@@ -19,9 +22,11 @@ public class BookSearchRemove {
         }
     }
     public static boolean removeBook(String title) throws IOException {
-
+        if (title == null || title.trim().isEmpty()) {
+            System.out.println("Please enter a book title.");
+            return false;
+        }
         String content = Files.readString(Path.of("books.json"));
-
         String bookTitle = "\"title\": \"" + title + "\"";
 
         if (!content.contains(bookTitle)) {
