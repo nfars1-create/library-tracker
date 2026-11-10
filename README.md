@@ -24,6 +24,7 @@
 * **Data Storage:** JSON (`books.json`)
 * **Version Control:** Git & GitHub (GitHub Flow Branching Strategy)
 
+Remote change for push rejection practice.
 ---
 
 ##  Getting Started & Execution
